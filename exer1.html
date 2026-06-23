@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadros</title>
+    <style>
+        main {
+            display: grid;
+            grid-template-columns: repeat(3, 160px);
+            gap: 10px;
+            padding: 20px;
+        }
+        .caixa {
+            height: 80px;
+            background: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: sans-serif;
+        }
+    </style>
+    <script>
+        window.onload = inicio;
+
+        let proximoItem = 1;
+
+        function inicio() {
+            let itens = document.getElementsByTagName('main');
+            let destino = itens[0];
+
+            for (let colunas = 0; colunas < 9; colunas++) {
+                let texto = `Item: ${proximoItem}`;
+                destino.innerHTML += novaCaixa(texto);
+                proximoItem++;
+            }
+
+            window.addEventListener('scroll', function() {
+                let scrollY = window.scrollY;
+                let alturaVisivel = window.innerHeight;
+                let alturaTotal = document.body.scrollHeight;
+
+                if (scrollY + alturaVisivel >= alturaTotal - 100) {
+                    for (let colunas = 0; colunas < 9; colunas++) {
+                        let texto = `Item: ${proximoItem}`;
+                        destino.innerHTML += novaCaixa(texto);
+                        proximoItem++;
+                    }
+                }
+            });
+        }
+
+        function novaCaixa(conteudo) {
+            return `<div class="caixa">${conteudo}</div>`;
+        }
+    </script>
+</head>
+<body>
+    <main></main>
+</body>
+</html>
